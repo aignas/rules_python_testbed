@@ -26,7 +26,8 @@ def select(manifest, names, include_all=False):
 
 def print_list(manifest):
     for r in manifest["repos"]:
+        pythons = ",".join(r["pythons"])
         print(
-            f"{r['name']:26s} {r.get('status', 'enabled'):9s} py{r['python']:5s}"
-            f" {r['url']} @ {r['commit'][:10]}"
+            f"{r['name']:26s} {r.get('status', 'enabled'):9s} py{pythons:10s}"
+            f" {len(r['scenarios'])} scenarios {r['url']} @ {r['commit'][:10]}"
         )

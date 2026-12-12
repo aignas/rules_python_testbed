@@ -1,0 +1,439 @@
+{
+  "rules_python_baselines": {
+    "release": "2.5.2",
+    "main": "bc8aab804e107cc522bc717123b2cfd67288275f"
+  },
+  "repos": [
+    {
+      "name": "airflow",
+      "url": "https://github.com/apache/airflow.git",
+      "commit": "bf4726272d8f42c89de2a125d5d84b1a7fd99a84",
+      "pythons": {
+        "3.12": "3.12.16",
+        "3.14": "3.14.10"
+      },
+      "platforms": [
+        "linux_x86_64",
+        "osx_aarch64",
+        "windows_x86_64"
+      ],
+      "scenarios": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "core-task-sdk",
+          "packages": [
+            "apache-airflow-core",
+            "apache-airflow-task-sdk"
+          ],
+          "ci_only": true
+        },
+        {
+          "name": "extras-amazon-google",
+          "extras": [
+            "amazon",
+            "google",
+            "cncf-kubernetes"
+          ],
+          "ci_only": true
+        },
+        {
+          "name": "common-ai-openai",
+          "packages": [
+            "apache-airflow-providers-common-ai"
+          ],
+          "extras": [
+            "openai"
+          ],
+          "ci_only": true
+        },
+        {
+          "name": "common-ai-llamaindex",
+          "packages": [
+            "apache-airflow-providers-common-ai"
+          ],
+          "extras": [
+            "llamaindex"
+          ],
+          "ci_only": true
+        },
+        {
+          "name": "all-packages",
+          "all_packages": true,
+          "ci_only": true
+        }
+      ]
+    },
+    {
+      "name": "litellm",
+      "url": "https://github.com/BerriAI/litellm.git",
+      "commit": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "pythons": {
+        "3.12": "3.12.16",
+        "3.14": "3.14.10"
+      },
+      "platforms": [
+        "linux_x86_64",
+        "osx_aarch64",
+        "windows_x86_64"
+      ],
+      "scenarios": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "proxy",
+          "extras": [
+            "proxy"
+          ],
+          "ci_only": true
+        },
+        {
+          "name": "workspace-all-extras-dev",
+          "all_packages": true,
+          "all_extras": true,
+          "groups": [
+            "dev"
+          ],
+          "ci_only": true
+        }
+      ]
+    },
+    {
+      "name": "pydantic-ai",
+      "url": "https://github.com/pydantic/pydantic-ai.git",
+      "commit": "682bb8e332e6949841235c2a36722cf17e7079d2",
+      "pythons": {
+        "3.12": "3.12.16",
+        "3.14": "3.14.10"
+      },
+      "platforms": [
+        "linux_x86_64",
+        "osx_aarch64",
+        "windows_x86_64"
+      ],
+      "scenarios": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "all-extras",
+          "all_extras": true,
+          "ci_only": true
+        },
+        {
+          "name": "workspace-all-extras-dev",
+          "all_packages": true,
+          "all_extras": true,
+          "groups": [
+            "dev"
+          ],
+          "ci_only": true
+        }
+      ]
+    },
+    {
+      "name": "crewAI",
+      "url": "https://github.com/crewAIInc/crewAI.git",
+      "commit": "77237aecacb204684a80e334dcd8eefa90d7ee60",
+      "pythons": {
+        "3.12": "3.12.16",
+        "3.13": "3.13.18"
+      },
+      "platforms": [
+        "linux_x86_64",
+        "osx_aarch64",
+        "windows_x86_64"
+      ],
+      "scenarios": [
+        {
+          "name": "crewai",
+          "packages": [
+            "crewai"
+          ]
+        },
+        {
+          "name": "workspace",
+          "all_packages": true,
+          "ci_only": true
+        },
+        {
+          "name": "crewai-all-extras",
+          "packages": [
+            "crewai"
+          ],
+          "all_extras": true,
+          "ci_only": true
+        },
+        {
+          "name": "tools-all-extras",
+          "packages": [
+            "crewai-tools"
+          ],
+          "all_extras": true,
+          "ci_only": true
+        }
+      ]
+    },
+    {
+      "name": "lerobot",
+      "url": "https://github.com/huggingface/lerobot.git",
+      "commit": "712d75a8ae62b1ddb9219992ad10c118241eb13a",
+      "pythons": {
+        "3.12": "3.12.16",
+        "3.13": "3.13.18"
+      },
+      "platforms": [
+        "osx_aarch64",
+        "windows_x86_64"
+      ],
+      "scenarios": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "default-linux",
+          "platforms": [
+            "linux_x86_64"
+          ],
+          "ci_only": true
+        },
+        {
+          "name": "extra-all",
+          "extras": [
+            "all"
+          ],
+          "ci_only": true
+        },
+        {
+          "name": "all-extras",
+          "all_extras": true,
+          "ci_only": true
+        }
+      ]
+    },
+    {
+      "name": "posthog",
+      "url": "https://github.com/PostHog/posthog.git",
+      "commit": "559d42480d0be2cddea7e44a3f06c45b953cca0a",
+      "pythons": {
+        "3.14": "3.14.10"
+      },
+      "platforms": [
+        "linux_x86_64",
+        "osx_aarch64"
+      ],
+      "scenarios": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "dev",
+          "groups": [
+            "dev"
+          ],
+          "ci_only": true
+        },
+        {
+          "name": "sentiment",
+          "groups": [
+            "sentiment"
+          ],
+          "ci_only": true
+        },
+        {
+          "name": "inbox-ranking",
+          "groups": [
+            "inbox-ranking"
+          ],
+          "ci_only": true
+        },
+        {
+          "name": "workspace",
+          "all_packages": true,
+          "ci_only": true
+        }
+      ]
+    },
+    {
+      "name": "docling-serve",
+      "url": "https://github.com/docling-project/docling-serve.git",
+      "commit": "0917fbe2f0049d41c9f21c51a97d827e70f64ad7",
+      "pythons": {
+        "3.12": "3.12.16",
+        "3.14": "3.14.10"
+      },
+      "platforms": [
+        "osx_aarch64"
+      ],
+      "scenarios": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "group-cpu",
+          "groups": [
+            "cpu"
+          ],
+          "platforms": [
+            "linux_x86_64",
+            "osx_aarch64"
+          ],
+          "ci_only": true
+        },
+        {
+          "name": "group-pypi-all-extras",
+          "groups": [
+            "pypi"
+          ],
+          "all_extras": true,
+          "ci_only": true
+        }
+      ]
+    },
+    {
+      "name": "warp",
+      "url": "https://github.com/NVIDIA/warp.git",
+      "commit": "485eeefc30c49e8aca92fee09c4e079bf5264d67",
+      "pythons": {
+        "3.12": "3.12.16",
+        "3.14": "3.14.10"
+      },
+      "platforms": [
+        "linux_x86_64",
+        "osx_aarch64",
+        "windows_x86_64"
+      ],
+      "scenarios": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "examples-dev",
+          "extras": [
+            "examples",
+            "dev"
+          ]
+        },
+        {
+          "name": "torch-cu12",
+          "extras": [
+            "torch-cu12"
+          ],
+          "platforms": [
+            "linux_x86_64"
+          ],
+          "ci_only": true
+        },
+        {
+          "name": "torch-cu13-tests",
+          "extras": [
+            "torch-cu13"
+          ],
+          "groups": [
+            "tests-cu13"
+          ],
+          "platforms": [
+            "linux_x86_64"
+          ],
+          "ci_only": true
+        }
+      ]
+    },
+    {
+      "name": "datamodel-code-generator",
+      "url": "https://github.com/koxudaxi/datamodel-code-generator.git",
+      "commit": "a1f10b77e104e117cbf4f59442f2f0406f877366",
+      "pythons": {
+        "3.12": "3.12.16",
+        "3.14": "3.14.10"
+      },
+      "platforms": [
+        "linux_x86_64",
+        "osx_aarch64",
+        "windows_x86_64"
+      ],
+      "scenarios": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "all-extras",
+          "all_extras": true
+        },
+        {
+          "name": "black22-isort6",
+          "all_extras": true,
+          "groups": [
+            "black22",
+            "isort6",
+            "test"
+          ]
+        },
+        {
+          "name": "blacklatest-isort7",
+          "all_extras": true,
+          "groups": [
+            "blacklatest",
+            "isort7",
+            "test"
+          ]
+        },
+        {
+          "name": "dev",
+          "groups": [
+            "dev"
+          ],
+          "ci_only": true
+        }
+      ]
+    },
+    {
+      "name": "django-polymorphic",
+      "url": "https://github.com/django-commons/django-polymorphic.git",
+      "commit": "81b819cf3e722b634ce3c272ab4b7585bd466d75",
+      "pythons": {
+        "3.12": "3.12.16",
+        "3.14": "3.14.10"
+      },
+      "platforms": [
+        "linux_x86_64",
+        "osx_aarch64",
+        "windows_x86_64"
+      ],
+      "scenarios": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "dj52-psycopg3-test",
+          "groups": [
+            "dj52",
+            "psycopg3",
+            "test"
+          ]
+        },
+        {
+          "name": "dj61-psycopg2-mysqlclient2x",
+          "groups": [
+            "dj61",
+            "psycopg2",
+            "mysqlclient2x",
+            "test"
+          ]
+        },
+        {
+          "name": "dev",
+          "groups": [
+            "dev",
+            "dj52",
+            "psycopg3",
+            "mysqlclient2x"
+          ],
+          "ci_only": true
+        }
+      ]
+    }
+  ]
+}
