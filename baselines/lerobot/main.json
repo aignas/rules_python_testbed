@@ -1,0 +1,54 @@
+{
+ "all-extras/osx_aarch64/py3.13": {
+  "diff": {
+   "analysis_failures": [
+    "gym_aloha"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "all-extras/windows_x86_64/py3.13": {
+  "diff": {
+   "analysis_failures": [
+    "gym_aloha"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "default-linux/linux_x86_64/py3.13": {
+  "diff": {},
+  "status": "pass"
+ },
+ "default/osx_aarch64/py3.12": {
+  "diff": {},
+  "status": "pass"
+ },
+ "default/osx_aarch64/py3.13": {
+  "diff": {},
+  "status": "pass"
+ },
+ "default/windows_x86_64/py3.12": {
+  "diff": {},
+  "status": "pass"
+ },
+ "default/windows_x86_64/py3.13": {
+  "diff": {},
+  "status": "pass"
+ },
+ "extra-all/osx_aarch64/py3.13": {
+  "diff": {
+   "analysis_failures": [
+    "gym_aloha"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "extra-all/windows_x86_64/py3.13": {
+  "diff": {
+   "analysis_failures": [
+    "gym_aloha"
+   ]
+  },
+  "status": "analysis-failure"
+ }
+}
