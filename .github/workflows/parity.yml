@@ -11,6 +11,9 @@ on:
           A bazel-contrib/rules_python ref to test instead of the two
           baselines, e.g. a branch name or `refs/pull/1234/head`.
         required: false
+      harnesses:
+        description: The harnesses to run, separated by spaces. All by default.
+        required: false
   schedule:
     - cron: "17 4 * * 1"
 
@@ -29,7 +32,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: list
-        run: echo "harnesses=$(python3 tools/matrix.py)" >> "$GITHUB_OUTPUT"
+        run: echo "harnesses=$(python3 tools/matrix.py "$HARNESSES")" >> "$GITHUB_OUTPUT"
+        env:
+          HARNESSES: ${{ inputs.harnesses }}
 
   parity:
     needs: matrix
@@ -42,11 +47,11 @@ jobs:
         rules_python: [release, main]
     steps:
       - uses: actions/checkout@v4
+      - run: tools/ci_free_disk.sh
       - uses: astral-sh/setup-uv@v6
       - uses: bazel-contrib/setup-bazel@0.15.0
         with:
           bazelisk-cache: true
-          repository-cache: true
       - run: python3 -m pip install --user packaging
       - name: Fetch rules_python
         if: matrix.rules_python == 'main'
