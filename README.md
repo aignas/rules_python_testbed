@@ -109,3 +109,51 @@ that they do not hide the other differences.
 | `tools/` | the implementation of the scripts |
 | `baselines/` | the recorded results, compared in CI with `tools/report.py --check` |
 | `checkouts/`, `results/` | gitignored |
+
+## Catalog
+
+Baselines: rules_python `2.5.2` (the latest release in the BCR) and `main` at
+`bc8aab80` (2026-12-12). The two give the same results for every scenario. The
+exact commits and scenarios are in [`manifest.json`](manifest.json), the
+recorded results in [`baselines/`](baselines/). The numbers are scenario ×
+platform × Python version results, as run in CI with `--ci`.
+
+| Harness | Upstream and commit | `uv.lock` | Py | Features exercised | Baseline (`2.5.2` and `main`) |
+|---|---|---|---|---|---|
+| [`airflow`](harnesses/airflow/) | [apache/airflow](https://github.com/apache/airflow) @ `bf472627` | 3.3 MB, 1009 packages, 143 members, 18 forked packages | 3.12, 3.14 | giant workspace, one `extra` conflict in a provider, a direct URL wheel | **analysis failure** 30/30: `conflicts` ([#1](https://github.com/aignas/rules_python_testbed/issues/1)) |
+| [`litellm`](harnesses/litellm/) | [BerriAI/litellm](https://github.com/BerriAI/litellm) @ `f77bd937` | 2.3 MB, 479 packages, 4 members, 22 forked packages | 3.12, 3.14 | workspace, 15 extras, 7 groups, a direct URL sdist, a cycle through the root project | **analysis failure** 21/21: direct URL sdist ([#3](https://github.com/aignas/rules_python_testbed/issues/3)); with the fix: extras union |
+| [`pydantic-ai`](harnesses/pydantic-ai/) | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) @ `682bb8e3` | 1.9 MB, 455 packages, 9 members, 8 forked packages | 3.12, 3.14 | workspace, 31 extras, a git source, packages forked by Python version | 5 pass, 6 extras union ([#2](https://github.com/aignas/rules_python_testbed/issues/2)), **1 diff** on Windows ([#4](https://github.com/aignas/rules_python_testbed/issues/4)) |
+| [`crewAI`](harnesses/crewAI/) | [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) @ `77237aec` | 1.9 MB, 531 packages, 6 members, 21 forked packages | 3.12, 3.13 | workspace without a root project, platform marker heavy | 12 extras union, **3 diff**: Windows ([#4](https://github.com/aignas/rules_python_testbed/issues/4)) and macOS ([#5](https://github.com/aignas/rules_python_testbed/issues/5)) |
+| [`lerobot`](harnesses/lerobot/) | [huggingface/lerobot](https://github.com/huggingface/lerobot) @ `712d75a8` | 1.3 MB, 342 packages | 3.12, 3.13 | 87 extras, torch, a custom index | 4 pass locally (`default`); the big scenarios did not finish in CI yet |
+| [`posthog`](harnesses/posthog/) | [PostHog/posthog](https://github.com/PostHog/posthog) @ `559d4248` | 1.1 MB, 627 packages, 4 members | 3.14 | git sources, sdists, a `group` conflict, a dependency cycle (`lxml`), a custom index | **analysis failure** 10/10: `conflicts` ([#1](https://github.com/aignas/rules_python_testbed/issues/1)) |
+| [`docling-serve`](harnesses/docling-serve/) | [docling-project/docling-serve](https://github.com/docling-project/docling-serve) @ `0917fbe2` | 5.9 MB, 452 packages, 69 forked packages | 3.12, 3.14 | 7-way `group` conflict, 6 custom indexes | **analysis failure** 5/5: `conflicts` ([#1](https://github.com/aignas/rules_python_testbed/issues/1)) |
+| [`warp`](harnesses/warp/) | [NVIDIA/warp](https://github.com/NVIDIA/warp) @ `485eeefc` | 0.7 MB, 134 packages, 15 forked packages | 3.12, 3.14 | 3 overlapping `extra` and `group` conflicts, 2 custom indexes | **analysis failure** 16/16: `conflicts` ([#1](https://github.com/aignas/rules_python_testbed/issues/1)) |
+| [`datamodel-code-generator`](harnesses/datamodel-code-generator/) | [koxudaxi/datamodel-code-generator](https://github.com/koxudaxi/datamodel-code-generator) @ `a1f10b77` | 0.7 MB, 161 packages | 3.12, 3.14 | 4-way and 5-way `group` conflicts that share a group | **analysis failure** 30/30: `conflicts` ([#1](https://github.com/aignas/rules_python_testbed/issues/1)) |
+| [`django-polymorphic`](harnesses/django-polymorphic/) | [django-commons/django-polymorphic](https://github.com/django-commons/django-polymorphic) @ `81b819cf` | 0.5 MB, 131 packages | 3.12, 3.14 | 3 independent 2-way `group` conflicts | **analysis failure** 24/24: `conflicts` ([#1](https://github.com/aignas/rules_python_testbed/issues/1)) |
+
+The uv side of all of the scenarios is consistent: for each of the 172
+results the walk of the lock file gives the same distributions as `uv export`,
+also for the lock files with `conflicts`.
+
+## Findings
+
+| Issue | Classification | Fix |
+|---|---|---|
+| [#1](https://github.com/aignas/rules_python_testbed/issues/1) uv `conflicts`: the hub fails with "attempting to override an existing repo" | known gap | - |
+| [#2](https://github.com/aignas/rules_python_testbed/issues/2) every distribution gets all of the extras recorded in the lock file | known gap, reworked in bazel-contrib/rules_python#4626 to #4631 | - |
+| [#3](https://github.com/aignas/rules_python_testbed/issues/3) a direct URL sdist fails the module extension | rules_python bug | [aignas/rules_python#56](https://github.com/aignas/rules_python/pull/56) |
+| [#4](https://github.com/aignas/rules_python_testbed/issues/4) `platform_machine == 'AMD64'` is false on Windows | rules_python bug | see the issue |
+| [#5](https://github.com/aignas/rules_python_testbed/issues/5) `platform_machine == 'aarch64'` is true on macOS arm64 | differs from uv by design | - |
+
+## Coverage gaps
+
+| Gap | What is missing |
+|---|---|
+| uv `conflicts` | 6 of the 10 lock files cannot be analyzed at all ([#1](https://github.com/aignas/rules_python_testbed/issues/1)), so nothing else in them is compared: git sources and the dependency cycle in `posthog`, the custom indexes in `docling-serve` and `warp` |
+| `poetry.lock`, `pdm.lock` | not read by rules_python; they would have to be exported to `requirements.txt` first, which is a different code path |
+| `pylock.toml` (PEP 751) | not supported by rules_python yet (bazel-contrib/rules_python#2787) |
+| `requirements.txt` | the `requirements_lock` and `requirements_by_platform` code paths, e.g. with `uv export` or `uv pip compile --universal` of the same projects |
+| Platforms | `linux_aarch64`, musl, free-threaded and Windows arm64 are configured in the hubs or easy to add, but no scenario uses them |
+| sdists | the packages without a wheel are built by `pip` on the host when a scenario needs them; whether the result is the same as what uv builds is not compared |
+| Runtime | only `pydantic-ai` and `litellm` have a `py_test` that imports a few packages on the host (`bazel test //:smoke_test` in the checkout), and it is not run by `run_all.sh` |
+| Wheel selection | which wheel file is picked for a platform is not compared with uv, only the name and the version |
