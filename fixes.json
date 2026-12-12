@@ -7,11 +7,33 @@
       "repo": "bazel-contrib/rules_python",
       "pr": 4636,
       "title": "fix(pypi): support uv.lock sdists with a direct URL source",
-      "summary": "the module extension no longer fails on a `uv.lock` package with a direct URL sdist, and the sdist is built from the URL",
-      "issues": [3],
+      "summary": "the module extension no longer fails on a `uv.lock` package with a direct URL sdist, and the sdist is built from the URL; what is left on macOS is the `greenlet` difference of #5, which bazel-contrib/rules_python#4637 fixes",
+      "issues": [
+        3
+      ],
       "status": "open",
       "released_in": null,
       "expect": [
+        {
+          "harness": "litellm",
+          "scenario": "proxy",
+          "platform": "osx_aarch64",
+          "from": "analysis-failure",
+          "to": "diff"
+        },
+        {
+          "harness": "litellm",
+          "scenario": "workspace-all-extras-dev",
+          "platform": "osx_aarch64",
+          "from": "analysis-failure",
+          "to": "diff"
+        },
+        {
+          "harness": "litellm",
+          "scenario": "workspace-all-extras-dev",
+          "from": "analysis-failure",
+          "to": "pass"
+        },
         {
           "harness": "litellm",
           "scenario": "*",
@@ -27,7 +49,10 @@
       "pr": 4637,
       "title": "fix(pypi): use the platform_machine values of each OS in the markers",
       "summary": "`platform_machine` is what CPython reports for the OS and CPU (`AMD64` on Windows, `arm64` on macOS) instead of the Bazel CPU name with aliases",
-      "issues": [4, 5],
+      "issues": [
+        4,
+        5
+      ],
       "status": "draft",
       "released_in": null,
       "expect": [
@@ -66,10 +91,19 @@
       "kind": "partial",
       "repo": "bazel-contrib/rules_python",
       "pr": 4631,
-      "stack": [4626, 4627, 4628, 4629, 4630, 4631],
+      "stack": [
+        4626,
+        4627,
+        4628,
+        4629,
+        4630,
+        4631
+      ],
       "title": "feat(pypi): accept an extra in the requirement macro",
       "summary": "the top of the stack that adds a target per extra; the hub targets still depend on every extra recorded in the lock file, so the extras union is not fixed: `pydantic-ai` `default` was measured at 114 distributions where uv installs 91",
-      "issues": [2],
+      "issues": [
+        2
+      ],
       "status": "draft",
       "released_in": null,
       "expect": [
@@ -87,7 +121,9 @@
       "pr": 61,
       "title": "fix(pypi): explain the conflicting lock entries of a package",
       "summary": "only a clearer error message for a `uv.lock` with `conflicts`; nothing implements the support for them yet, so the result stays an analysis failure",
-      "issues": [1],
+      "issues": [
+        1
+      ],
       "status": "draft",
       "released_in": null,
       "expect": [
