@@ -2,3 +2,4 @@ checkouts/
 results/
 __pycache__/
 results-ci/
+.rules_python/
