@@ -36,7 +36,10 @@
             "google",
             "cncf-kubernetes"
           ],
-          "ci_only": true
+          "ci_only": true,
+          "pythons": [
+            "3.14"
+          ]
         },
         {
           "name": "common-ai-openai",
@@ -61,7 +64,10 @@
         {
           "name": "all-packages",
           "all_packages": true,
-          "ci_only": true
+          "ci_only": true,
+          "pythons": [
+            "3.14"
+          ]
         }
       ]
     },
@@ -83,6 +89,12 @@
           "name": "default"
         },
         {
+          "name": "admin-mcp",
+          "groups": [
+            "admin-mcp"
+          ]
+        },
+        {
           "name": "proxy",
           "extras": [
             "proxy"
@@ -96,7 +108,10 @@
           "groups": [
             "dev"
           ],
-          "ci_only": true
+          "ci_only": true,
+          "pythons": [
+            "3.14"
+          ]
         }
       ]
     },
@@ -120,7 +135,10 @@
         {
           "name": "all-extras",
           "all_extras": true,
-          "ci_only": true
+          "ci_only": true,
+          "pythons": [
+            "3.14"
+          ]
         },
         {
           "name": "workspace-all-extras-dev",
@@ -129,7 +147,10 @@
           "groups": [
             "dev"
           ],
-          "ci_only": true
+          "ci_only": true,
+          "pythons": [
+            "3.14"
+          ]
         }
       ]
     },
@@ -156,7 +177,10 @@
         {
           "name": "workspace",
           "all_packages": true,
-          "ci_only": true
+          "ci_only": true,
+          "pythons": [
+            "3.13"
+          ]
         },
         {
           "name": "crewai-all-extras",
@@ -164,7 +188,10 @@
             "crewai"
           ],
           "all_extras": true,
-          "ci_only": true
+          "ci_only": true,
+          "pythons": [
+            "3.13"
+          ]
         },
         {
           "name": "tools-all-extras",
@@ -172,7 +199,10 @@
             "crewai-tools"
           ],
           "all_extras": true,
-          "ci_only": true
+          "ci_only": true,
+          "pythons": [
+            "3.13"
+          ]
         }
       ]
     },
@@ -197,19 +227,28 @@
           "platforms": [
             "linux_x86_64"
           ],
-          "ci_only": true
+          "ci_only": true,
+          "pythons": [
+            "3.13"
+          ]
         },
         {
           "name": "extra-all",
           "extras": [
             "all"
           ],
-          "ci_only": true
+          "ci_only": true,
+          "pythons": [
+            "3.13"
+          ]
         },
         {
           "name": "all-extras",
           "all_extras": true,
-          "ci_only": true
+          "ci_only": true,
+          "pythons": [
+            "3.13"
+          ]
         }
       ]
     },
@@ -280,7 +319,10 @@
             "linux_x86_64",
             "osx_aarch64"
           ],
-          "ci_only": true
+          "ci_only": true,
+          "pythons": [
+            "3.14"
+          ]
         },
         {
           "name": "group-pypi-all-extras",
@@ -288,7 +330,10 @@
             "pypi"
           ],
           "all_extras": true,
-          "ci_only": true
+          "ci_only": true,
+          "pythons": [
+            "3.14"
+          ]
         }
       ]
     },
