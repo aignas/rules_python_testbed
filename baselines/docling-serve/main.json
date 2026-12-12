@@ -1,0 +1,142 @@
+{
+ "default/osx_aarch64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "docling_core",
+    "docling_jobkit",
+    "docling_mcp",
+    "docling_slim",
+    "fastapi",
+    "httpx",
+    "opentelemetry_api",
+    "opentelemetry_exporter_otlp",
+    "opentelemetry_exporter_prometheus",
+    "opentelemetry_instrumentation_fastapi",
+    "opentelemetry_sdk",
+    "prometheus_client",
+    "pydantic",
+    "pydantic_settings",
+    "python_multipart",
+    "scalar_fastapi",
+    "typer",
+    "uvicorn",
+    "websockets"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "default/osx_aarch64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "docling_core",
+    "docling_jobkit",
+    "docling_mcp",
+    "docling_slim",
+    "fastapi",
+    "httpx",
+    "opentelemetry_api",
+    "opentelemetry_exporter_otlp",
+    "opentelemetry_exporter_prometheus",
+    "opentelemetry_instrumentation_fastapi",
+    "opentelemetry_sdk",
+    "prometheus_client",
+    "pydantic",
+    "pydantic_settings",
+    "python_multipart",
+    "scalar_fastapi",
+    "typer",
+    "uvicorn",
+    "websockets"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "group-cpu/linux_x86_64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "docling_core",
+    "docling_jobkit",
+    "docling_mcp",
+    "docling_slim",
+    "fastapi",
+    "httpx",
+    "opentelemetry_api",
+    "opentelemetry_exporter_otlp",
+    "opentelemetry_exporter_prometheus",
+    "opentelemetry_instrumentation_fastapi",
+    "opentelemetry_sdk",
+    "prometheus_client",
+    "pydantic",
+    "pydantic_settings",
+    "python_multipart",
+    "scalar_fastapi",
+    "torch",
+    "torchvision",
+    "typer",
+    "uvicorn",
+    "websockets"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "group-cpu/osx_aarch64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "docling_core",
+    "docling_jobkit",
+    "docling_mcp",
+    "docling_slim",
+    "fastapi",
+    "httpx",
+    "opentelemetry_api",
+    "opentelemetry_exporter_otlp",
+    "opentelemetry_exporter_prometheus",
+    "opentelemetry_instrumentation_fastapi",
+    "opentelemetry_sdk",
+    "prometheus_client",
+    "pydantic",
+    "pydantic_settings",
+    "python_multipart",
+    "scalar_fastapi",
+    "torch",
+    "torchvision",
+    "typer",
+    "uvicorn",
+    "websockets"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "group-pypi-all-extras/osx_aarch64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "docling_core",
+    "docling_jobkit",
+    "docling_mcp",
+    "docling_slim",
+    "easyocr",
+    "fastapi",
+    "httpx",
+    "onnxruntime",
+    "opentelemetry_api",
+    "opentelemetry_exporter_otlp",
+    "opentelemetry_exporter_prometheus",
+    "opentelemetry_instrumentation_fastapi",
+    "opentelemetry_sdk",
+    "prometheus_client",
+    "pydantic",
+    "pydantic_settings",
+    "python_multipart",
+    "rapidocr",
+    "scalar_fastapi",
+    "tesserocr",
+    "torch",
+    "torchvision",
+    "typer",
+    "uvicorn",
+    "websockets"
+   ]
+  },
+  "status": "analysis-failure"
+ }
+}

@@ -1,0 +1,256 @@
+{
+ "default/linux_x86_64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "numpy"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "default/linux_x86_64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "numpy"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "default/osx_aarch64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "numpy"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "default/osx_aarch64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "numpy"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "default/windows_x86_64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "numpy"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "default/windows_x86_64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "numpy"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "examples-dev/linux_x86_64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "blosc",
+    "coverage",
+    "matplotlib",
+    "ml_dtypes",
+    "myst_parser",
+    "nlopt",
+    "numpy",
+    "nvidia_sphinx_theme",
+    "nvtx",
+    "pillow",
+    "pre_commit",
+    "psutil",
+    "pyglet",
+    "sphinx",
+    "sphinx_copybutton",
+    "usd_core"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "examples-dev/linux_x86_64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "blosc",
+    "coverage",
+    "matplotlib",
+    "ml_dtypes",
+    "myst_parser",
+    "nlopt",
+    "numpy",
+    "nvidia_sphinx_theme",
+    "nvtx",
+    "pillow",
+    "pre_commit",
+    "psutil",
+    "pyglet",
+    "sphinx",
+    "sphinx_copybutton",
+    "usd_core"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "examples-dev/osx_aarch64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "blosc",
+    "coverage",
+    "matplotlib",
+    "ml_dtypes",
+    "myst_parser",
+    "nlopt",
+    "numpy",
+    "nvidia_sphinx_theme",
+    "nvtx",
+    "pillow",
+    "pre_commit",
+    "psutil",
+    "pyglet",
+    "sphinx",
+    "sphinx_copybutton",
+    "usd_core"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "examples-dev/osx_aarch64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "blosc",
+    "coverage",
+    "matplotlib",
+    "ml_dtypes",
+    "myst_parser",
+    "nlopt",
+    "numpy",
+    "nvidia_sphinx_theme",
+    "nvtx",
+    "pillow",
+    "pre_commit",
+    "psutil",
+    "pyglet",
+    "sphinx",
+    "sphinx_copybutton",
+    "usd_core"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "examples-dev/windows_x86_64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "blosc",
+    "coverage",
+    "matplotlib",
+    "ml_dtypes",
+    "myst_parser",
+    "nlopt",
+    "numpy",
+    "nvidia_sphinx_theme",
+    "nvtx",
+    "pillow",
+    "pre_commit",
+    "psutil",
+    "pyglet",
+    "sphinx",
+    "sphinx_copybutton",
+    "usd_core"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "examples-dev/windows_x86_64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "blosc",
+    "coverage",
+    "matplotlib",
+    "ml_dtypes",
+    "myst_parser",
+    "nlopt",
+    "numpy",
+    "nvidia_sphinx_theme",
+    "nvtx",
+    "pillow",
+    "pre_commit",
+    "psutil",
+    "pyglet",
+    "sphinx",
+    "sphinx_copybutton",
+    "usd_core"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "torch-cu12/linux_x86_64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "blosc",
+    "matplotlib",
+    "nlopt",
+    "numpy",
+    "pillow",
+    "psutil",
+    "pyglet",
+    "torch",
+    "usd_core"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "torch-cu12/linux_x86_64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "blosc",
+    "matplotlib",
+    "nlopt",
+    "numpy",
+    "pillow",
+    "psutil",
+    "pyglet",
+    "torch",
+    "usd_core"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "torch-cu13-tests/linux_x86_64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "blosc",
+    "jax",
+    "matplotlib",
+    "nlopt",
+    "numpy",
+    "pillow",
+    "psutil",
+    "pyglet",
+    "rmm_cu13",
+    "torch",
+    "usd_core"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "torch-cu13-tests/linux_x86_64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "blosc",
+    "jax",
+    "matplotlib",
+    "nlopt",
+    "numpy",
+    "pillow",
+    "psutil",
+    "pyglet",
+    "rmm_cu13",
+    "torch",
+    "usd_core"
+   ]
+  },
+  "status": "analysis-failure"
+ }
+}

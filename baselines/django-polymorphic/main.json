@@ -1,0 +1,500 @@
+{
+ "default/linux_x86_64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "django",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "default/linux_x86_64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "django",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "default/osx_aarch64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "django",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "default/osx_aarch64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "django",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "default/windows_x86_64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "django",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "default/windows_x86_64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "django",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dev/linux_x86_64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "bandit",
+    "coverage",
+    "django",
+    "django_extra_views",
+    "django_filter",
+    "django_stubs",
+    "django_stubs_ext",
+    "django_test_migrations",
+    "djangorestframework",
+    "djangorestframework_stubs",
+    "doc8",
+    "furo",
+    "ipdb",
+    "ipython",
+    "mypy",
+    "mysqlclient",
+    "packaging",
+    "pre_commit",
+    "psycopg",
+    "pyright",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "readme_renderer",
+    "ruff",
+    "sphinx",
+    "sphinx_autobuild",
+    "sphinxcontrib_django",
+    "tomlkit",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dev/linux_x86_64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "bandit",
+    "coverage",
+    "django",
+    "django_extra_views",
+    "django_filter",
+    "django_stubs",
+    "django_stubs_ext",
+    "django_test_migrations",
+    "djangorestframework",
+    "djangorestframework_stubs",
+    "doc8",
+    "furo",
+    "ipdb",
+    "ipython",
+    "mypy",
+    "mysqlclient",
+    "packaging",
+    "pre_commit",
+    "psycopg",
+    "pyright",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "readme_renderer",
+    "ruff",
+    "sphinx",
+    "sphinx_autobuild",
+    "sphinxcontrib_django",
+    "tomlkit",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dev/osx_aarch64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "bandit",
+    "coverage",
+    "django",
+    "django_extra_views",
+    "django_filter",
+    "django_stubs",
+    "django_stubs_ext",
+    "django_test_migrations",
+    "djangorestframework",
+    "djangorestframework_stubs",
+    "doc8",
+    "furo",
+    "ipdb",
+    "ipython",
+    "mypy",
+    "mysqlclient",
+    "packaging",
+    "pre_commit",
+    "psycopg",
+    "pyright",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "readme_renderer",
+    "ruff",
+    "sphinx",
+    "sphinx_autobuild",
+    "sphinxcontrib_django",
+    "tomlkit",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dev/osx_aarch64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "bandit",
+    "coverage",
+    "django",
+    "django_extra_views",
+    "django_filter",
+    "django_stubs",
+    "django_stubs_ext",
+    "django_test_migrations",
+    "djangorestframework",
+    "djangorestframework_stubs",
+    "doc8",
+    "furo",
+    "ipdb",
+    "ipython",
+    "mypy",
+    "mysqlclient",
+    "packaging",
+    "pre_commit",
+    "psycopg",
+    "pyright",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "readme_renderer",
+    "ruff",
+    "sphinx",
+    "sphinx_autobuild",
+    "sphinxcontrib_django",
+    "tomlkit",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dev/windows_x86_64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "bandit",
+    "coverage",
+    "django",
+    "django_extra_views",
+    "django_filter",
+    "django_stubs",
+    "django_stubs_ext",
+    "django_test_migrations",
+    "djangorestframework",
+    "djangorestframework_stubs",
+    "doc8",
+    "furo",
+    "ipdb",
+    "ipython",
+    "mypy",
+    "mysqlclient",
+    "packaging",
+    "pre_commit",
+    "psycopg",
+    "pyright",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "readme_renderer",
+    "ruff",
+    "sphinx",
+    "sphinx_autobuild",
+    "sphinxcontrib_django",
+    "tomlkit",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dev/windows_x86_64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "bandit",
+    "coverage",
+    "django",
+    "django_extra_views",
+    "django_filter",
+    "django_stubs",
+    "django_stubs_ext",
+    "django_test_migrations",
+    "djangorestframework",
+    "djangorestframework_stubs",
+    "doc8",
+    "furo",
+    "ipdb",
+    "ipython",
+    "mypy",
+    "mysqlclient",
+    "packaging",
+    "pre_commit",
+    "psycopg",
+    "pyright",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "readme_renderer",
+    "ruff",
+    "sphinx",
+    "sphinx_autobuild",
+    "sphinxcontrib_django",
+    "tomlkit",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dj52-psycopg3-test/linux_x86_64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "coverage",
+    "django",
+    "django_test_migrations",
+    "psycopg",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dj52-psycopg3-test/linux_x86_64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "coverage",
+    "django",
+    "django_test_migrations",
+    "psycopg",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dj52-psycopg3-test/osx_aarch64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "coverage",
+    "django",
+    "django_test_migrations",
+    "psycopg",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dj52-psycopg3-test/osx_aarch64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "coverage",
+    "django",
+    "django_test_migrations",
+    "psycopg",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dj52-psycopg3-test/windows_x86_64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "coverage",
+    "django",
+    "django_test_migrations",
+    "psycopg",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dj52-psycopg3-test/windows_x86_64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "coverage",
+    "django",
+    "django_test_migrations",
+    "psycopg",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dj61-psycopg2-mysqlclient2x/linux_x86_64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "coverage",
+    "django",
+    "django_test_migrations",
+    "mysqlclient",
+    "psycopg2",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dj61-psycopg2-mysqlclient2x/linux_x86_64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "coverage",
+    "django",
+    "django_test_migrations",
+    "mysqlclient",
+    "psycopg2",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dj61-psycopg2-mysqlclient2x/osx_aarch64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "coverage",
+    "django",
+    "django_test_migrations",
+    "mysqlclient",
+    "psycopg2",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dj61-psycopg2-mysqlclient2x/osx_aarch64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "coverage",
+    "django",
+    "django_test_migrations",
+    "mysqlclient",
+    "psycopg2",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dj61-psycopg2-mysqlclient2x/windows_x86_64/py3.12": {
+  "diff": {
+   "analysis_failures": [
+    "coverage",
+    "django",
+    "django_test_migrations",
+    "mysqlclient",
+    "psycopg2",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ },
+ "dj61-psycopg2-mysqlclient2x/windows_x86_64/py3.14": {
+  "diff": {
+   "analysis_failures": [
+    "coverage",
+    "django",
+    "django_test_migrations",
+    "mysqlclient",
+    "psycopg2",
+    "pytest",
+    "pytest_cov",
+    "pytest_django",
+    "pytest_mock",
+    "pytest_playwright",
+    "typing_extensions"
+   ]
+  },
+  "status": "analysis-failure"
+ }
+}
