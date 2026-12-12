@@ -133,6 +133,62 @@
           "to": "unchanged"
         }
       ]
+    },
+    {
+      "id": "fork-95",
+      "kind": "fix",
+      "repo": "aignas/rules_python",
+      "pr": 95,
+      "title": "feat(pypi): support uv conflicts in uv.lock files",
+      "summary": "a `uv.lock` with `conflicts` loads and resolves like `uv sync` without `--extra`/`--group`: the default items only; the scenarios that enable a conflict item still differ until the `_variants` flags of the follow-up select them",
+      "issues": [
+        1
+      ],
+      "status": "draft",
+      "released_in": null,
+      "expect": [
+        {
+          "harness": "warp",
+          "scenario": "default",
+          "from": "analysis-failure",
+          "to": "pass"
+        },
+        {
+          "harness": "warp",
+          "scenario": "examples-dev",
+          "from": "analysis-failure",
+          "to": "pass"
+        },
+        {
+          "harness": "docling-serve",
+          "scenario": "default",
+          "from": "analysis-failure",
+          "to": "pass"
+        },
+        {
+          "harness": "django-polymorphic",
+          "scenario": "default",
+          "from": "analysis-failure",
+          "to": "pass"
+        },
+        {
+          "harness": "datamodel-code-generator",
+          "scenario": "default",
+          "from": "analysis-failure",
+          "to": "pass"
+        },
+        {
+          "harness": "airflow",
+          "scenario": "default",
+          "from": "analysis-failure",
+          "to": "extras-union"
+        },
+        {
+          "harness": "posthog",
+          "scenario": "default",
+          "to": "unchanged"
+        }
+      ]
     }
   ]
 }
