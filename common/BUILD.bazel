@@ -1,0 +1,43 @@
+"""The files shared by all of the harnesses, copied to `_parity/`."""
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "parity.bzl",
+    "smoke_test.py",
+])
+
+# The target platforms of the scenarios, the names are the same as the
+# rules_python platform names and as the keys in `tools/envs.py`.
+
+platform(
+    name = "linux_x86_64",
+    constraint_values = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+)
+
+platform(
+    name = "linux_aarch64",
+    constraint_values = [
+        "@platforms//os:linux",
+        "@platforms//cpu:aarch64",
+    ],
+)
+
+platform(
+    name = "osx_aarch64",
+    constraint_values = [
+        "@platforms//os:osx",
+        "@platforms//cpu:aarch64",
+    ],
+)
+
+platform(
+    name = "windows_x86_64",
+    constraint_values = [
+        "@platforms//os:windows",
+        "@platforms//cpu:x86_64",
+    ],
+)
