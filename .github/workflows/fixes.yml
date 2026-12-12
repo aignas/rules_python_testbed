@@ -1,0 +1,90 @@
+name: fixes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      fixes:
+        description: >-
+          The ids of fixes.json to verify, separated by spaces. All by
+          default.
+        required: false
+      pr:
+        description: >-
+          A pull request that is not in fixes.json to verify: the number of a
+          bazel-contrib/rules_python one or `<owner>/<repo>#<number>`.
+        required: false
+      harnesses:
+        description: >-
+          The harnesses to run, separated by spaces. By default the ones that
+          a fix declares, and all of them for `pr`.
+        required: false
+      base:
+        description: >-
+          The bazel-contrib/rules_python ref that the pull requests are
+          applied to: `main`, `release`, a branch, a tag or a commit.
+        required: false
+        default: main
+  schedule:
+    - cron: "47 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fixes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The table in the README is generated from fixes.json
+        run: python3 tools/fixes.py readme --check
+
+  matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.list.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: echo "jobs=$(python3 tools/fixes.py matrix $FIXES --harness "$HARNESSES")" >> "$GITHUB_OUTPUT"
+        env:
+          FIXES: ${{ inputs.fixes }} ${{ inputs.pr }}
+          HARNESSES: ${{ inputs.harnesses }}
+
+  verify:
+    needs: matrix
+    if: needs.matrix.outputs.jobs != '[]'
+    name: verify (${{ matrix.name }}, ${{ matrix.harness }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.matrix.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: tools/ci_free_disk.sh
+      - uses: astral-sh/setup-uv@v6
+      - uses: bazel-contrib/setup-bazel@0.15.0
+        with:
+          bazelisk-cache: true
+      - run: python3 -m pip install --user packaging
+      - name: Verify the fix
+        run: tools/ci_verify_fix.sh "$FIX" "$NAME" "$HARNESS" "$BASE"
+        env:
+          FIX: ${{ matrix.fix }}
+          NAME: ${{ matrix.name }}
+          HARNESS: ${{ matrix.harness }}
+          BASE: ${{ inputs.base || 'main' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fix-results-${{ matrix.name }}-${{ matrix.harness }}
+          path: results/
+          if-no-files-found: ignore
