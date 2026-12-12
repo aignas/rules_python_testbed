@@ -112,8 +112,17 @@ def _status(diff):
     return "pass"
 
 
-def run(repo, bazel_flags, include_ci_only=False, bazel=True):
+def run(repo, bazel_flags, include_ci_only=False, bazel=True, only=None):
     """Runs all of the scenarios of a harness.
+
+    Args:
+        repo: the manifest entry of the harness.
+        bazel_flags: extra flags for Bazel, e.g. the rules_python override.
+        include_ci_only: also run the scenarios marked `ci_only`.
+        bazel: False to only check the uv side.
+        only: an optional dict of the `scenarios`, `platforms` and `pythons`
+            to run, a list of names each; a selected scenario is run even
+            if it is `ci_only`.
 
     Returns:
         the list of the results, a dict per scenario and environment.
@@ -124,13 +133,27 @@ def run(repo, bazel_flags, include_ci_only=False, bazel=True):
     hub = repo.get("hub", "pypi")
 
     # (platform, python) -> [(scenario name, selection)]
+    only = {k: v for k, v in (only or {}).items() if v}
+    known = {s["name"] for s in repo["scenarios"]}
+    unknown = sorted(set(only.get("scenarios", ())) - known)
+    if unknown:
+        raise ValueError(
+            f"unknown scenario(s) {', '.join(unknown)}, known: {', '.join(sorted(known))}"
+        )
     by_env = {}
     for scenario in repo["scenarios"]:
-        if scenario.get("ci_only") and not include_ci_only:
+        if "scenarios" in only:
+            if scenario["name"] not in only["scenarios"]:
+                continue
+        elif scenario.get("ci_only") and not include_ci_only:
             continue
         selection = uvlock.Selection.from_json(scenario)
         for platform in scenario.get("platforms", repo["platforms"]):
+            if platform not in only.get("platforms", [platform]):
+                continue
             for python in scenario.get("pythons", repo["pythons"]):
+                if python not in only.get("pythons", [python]):
+                    continue
                 by_env.setdefault((platform, python), []).append(
                     (scenario["name"], selection)
                 )

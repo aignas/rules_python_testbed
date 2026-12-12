@@ -8,8 +8,10 @@ import subprocess
 import sys
 import time
 
+import fixes as fixes_lib
 import manifest as manifest_lib
 import parity
+import rules_python_checkout
 
 ROOT = manifest_lib.ROOT
 
@@ -23,6 +25,38 @@ def main():
         metavar="PATH",
         help="use a local rules_python checkout or worktree via --override_module,"
         " without editing the MODULE.bazel files",
+    )
+    parser.add_argument(
+        "--base",
+        metavar="REF",
+        help="use bazel-contrib/rules_python at this ref: `main`, `release`,"
+        " `latest-release`, a branch, a tag or a commit; default with --fix: main",
+    )
+    parser.add_argument(
+        "--fix",
+        action="append",
+        default=[],
+        metavar="ID",
+        help="apply a pull request on top of the base: an id of fixes.json, the"
+        " number of an upstream pull request or <owner>/<repo>#<number>;"
+        " may be repeated",
+    )
+    parser.add_argument(
+        "--all-fixes",
+        action="store_true",
+        help="apply all of the entries of fixes.json of the kind `fix`",
+    )
+    parser.add_argument(
+        "--scenario",
+        action="append",
+        default=[],
+        help="only run this scenario, also if it is ci_only; may be repeated",
+    )
+    parser.add_argument(
+        "--platform", action="append", default=[], help="only run this platform"
+    )
+    parser.add_argument(
+        "--python", action="append", default=[], help="only run this Python version"
     )
     parser.add_argument(
         "--nocache",
@@ -42,6 +76,7 @@ def main():
     parser.add_argument(
         "--label",
         help="the name of the results file, default: `local` with --rules-python,"
+        " the base and the fixes with --base or --fix, e.g. `main+4637`,"
         " otherwise `release`",
     )
     parser.add_argument("--list", action="store_true", help="list the harnesses")
@@ -59,11 +94,25 @@ def main():
             check=True,
         )
 
+    label = args.label or ("local" if args.rules_python else "release")
+    if args.base or args.fix or args.all_fixes:
+        if args.rules_python:
+            parser.error("--rules-python cannot be combined with --base or --fix")
+        fixes = fixes_lib.select(fixes_lib.load(), args.fix, args.all_fixes)
+        if not args.no_bazel:
+            try:
+                state = rules_python_checkout.prepare(args.base or "main", fixes)
+            except rules_python_checkout.Error as e:
+                sys.exit(f"error: {e}")
+            args.rules_python = state["path"]
+        label = args.label or "+".join(
+            [(args.base or "main").replace("/", "-")] + [f["id"] for f in fixes]
+        )
+
     flags = []
     if args.rules_python:
         path = pathlib.Path(args.rules_python).resolve()
         flags.append(f"--override_module=rules_python={path}")
-    label = args.label or ("local" if args.rules_python else "release")
     bazel = os.environ.get("BAZEL", "bazel")
 
     summary = []
@@ -75,7 +124,15 @@ def main():
             subprocess.run([bazel, "clean"], cwd=checkout, check=False)
         try:
             results = parity.run(
-                repo, flags, include_ci_only=args.ci, bazel=not args.no_bazel
+                repo,
+                flags,
+                include_ci_only=args.ci,
+                bazel=not args.no_bazel,
+                only={
+                    "scenarios": args.scenario,
+                    "platforms": args.platform,
+                    "pythons": args.python,
+                },
             )
         except (RuntimeError, ValueError) as e:
             print(f"error: {e}")
