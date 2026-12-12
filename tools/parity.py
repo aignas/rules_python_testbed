@@ -20,7 +20,7 @@ The differences are reported per scenario and environment as:
 rules_python gives a distribution all of the extras that the lock file records
 for it, no matter how it is reached. The `extra` and `extra_edges` that this
 explains are reported separately as `extras_union`, so that they do not hide
-the other differences.
+the other differences: such a result has the status `extras-union`.
 """
 
 import argparse
@@ -107,6 +107,8 @@ def _status(diff):
         return "analysis-failure"
     if set(diff) - {"extras_union"}:
         return "diff"
+    if diff:
+        return "extras-union"
     return "pass"
 
 
@@ -269,7 +271,7 @@ def main():
 
     results = run(repo, flags, include_ci_only=args.ci, bazel=not args.no_bazel)
     print_results(repo["name"], results)
-    bad = set(summarize(results)) - {"pass", "not-run"}
+    bad = set(summarize(results)) - {"pass", "extras-union", "not-run"}
     sys.exit(1 if bad else 0)
 
 

@@ -104,7 +104,7 @@ def main():
     for name, counts, elapsed in summary:
         text = ", ".join(f"{k}: {v}" for k, v in sorted(counts.items()))
         print(f"{name:26s} {elapsed:6.0f}s  {text}")
-        failed = failed or bool(set(counts) - {"pass", "not-run"})
+        failed = failed or bool(set(counts) - {"pass", "extras-union", "not-run"})
     return 1 if failed else 0
 
 
