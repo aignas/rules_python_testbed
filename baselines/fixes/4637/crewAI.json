@@ -1,0 +1,109 @@
+{
+ "crewai-all-extras/linux_x86_64/py3.13": {
+  "diff": {
+   "extras_union": [
+    "grpcio-status==1.71.2",
+    "google-api-core==2.31.0 -> grpcio",
+    "google-api-core==2.31.0 -> grpcio-status",
+    "mcp==1.30.0 -> websockets"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "crewai-all-extras/osx_aarch64/py3.13": {
+  "diff": {
+   "extras_union": [
+    "grpcio-status==1.71.2",
+    "google-api-core==2.31.0 -> grpcio",
+    "google-api-core==2.31.0 -> grpcio-status",
+    "mcp==1.30.0 -> websockets"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "crewai-all-extras/windows_x86_64/py3.13": {
+  "diff": {
+   "extras_union": [
+    "grpcio-status==1.71.2",
+    "google-api-core==2.31.0 -> grpcio",
+    "google-api-core==2.31.0 -> grpcio-status",
+    "mcp==1.30.0 -> websockets"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "tools-all-extras/linux_x86_64/py3.13": {
+  "diff": {
+   "extras_union": [
+    "brotli==1.2.1",
+    "fastembed==0.7.4",
+    "httptools==0.8.0",
+    "mmh3==5.2.1",
+    "py-rust-stemmers==0.1.8",
+    "uvloop==0.22.1",
+    "watchfiles==1.2.0",
+    "zopfli==0.4.3",
+    "fonttools==4.63.0 -> brotli",
+    "fonttools==4.63.0 -> zopfli",
+    "google-auth==2.53.0 -> requests",
+    "qdrant-client==1.14.3 -> fastembed",
+    "safetensors==0.8.0 -> numpy",
+    "safetensors==0.8.0 -> torch",
+    "uvicorn==0.49.0 -> httptools",
+    "uvicorn==0.49.0 -> python-dotenv",
+    "uvicorn==0.49.0 -> pyyaml",
+    "uvicorn==0.49.0 -> uvloop",
+    "uvicorn==0.49.0 -> watchfiles",
+    "uvicorn==0.49.0 -> websockets"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "tools-all-extras/osx_aarch64/py3.13": {
+  "diff": {
+   "extras_union": [
+    "brotli==1.2.1",
+    "fastembed==0.7.4",
+    "httptools==0.8.0",
+    "mmh3==5.2.1",
+    "py-rust-stemmers==0.1.8",
+    "uvloop==0.22.1",
+    "watchfiles==1.2.0",
+    "zopfli==0.4.3",
+    "fonttools==4.63.0 -> brotli",
+    "fonttools==4.63.0 -> zopfli",
+    "google-auth==2.53.0 -> requests",
+    "qdrant-client==1.14.3 -> fastembed",
+    "safetensors==0.8.0 -> numpy",
+    "safetensors==0.8.0 -> torch",
+    "uvicorn==0.49.0 -> httptools",
+    "uvicorn==0.49.0 -> python-dotenv",
+    "uvicorn==0.49.0 -> pyyaml",
+    "uvicorn==0.49.0 -> uvloop",
+    "uvicorn==0.49.0 -> watchfiles",
+    "uvicorn==0.49.0 -> websockets"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "tools-all-extras/windows_x86_64/py3.13": {
+  "diff": {
+   "extras_union": [
+    "fastembed==0.7.4",
+    "httptools==0.8.0",
+    "mmh3==5.2.1",
+    "py-rust-stemmers==0.1.8",
+    "watchfiles==1.2.0",
+    "google-auth==2.53.0 -> requests",
+    "qdrant-client==1.14.3 -> fastembed",
+    "uvicorn==0.49.0 -> colorama",
+    "uvicorn==0.49.0 -> httptools",
+    "uvicorn==0.49.0 -> python-dotenv",
+    "uvicorn==0.49.0 -> pyyaml",
+    "uvicorn==0.49.0 -> watchfiles",
+    "uvicorn==0.49.0 -> websockets"
+   ]
+  },
+  "status": "extras-union"
+ }
+}

@@ -1,0 +1,201 @@
+{
+ "admin-mcp/linux_x86_64/py3.12": {
+  "diff": {
+   "extras_union": [
+    "dnspython==2.9.2",
+    "email-validator==2.3.0",
+    "pydantic==2.13.4 -> email-validator"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "admin-mcp/linux_x86_64/py3.14": {
+  "diff": {
+   "extras_union": [
+    "dnspython==2.9.2",
+    "email-validator==2.3.0",
+    "pydantic==2.13.4 -> email-validator"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "admin-mcp/osx_aarch64/py3.12": {
+  "diff": {
+   "extras_union": [
+    "dnspython==2.9.2",
+    "email-validator==2.3.0",
+    "pydantic==2.13.4 -> email-validator"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "admin-mcp/osx_aarch64/py3.14": {
+  "diff": {
+   "extras_union": [
+    "dnspython==2.9.2",
+    "email-validator==2.3.0",
+    "pydantic==2.13.4 -> email-validator"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "admin-mcp/windows_x86_64/py3.12": {
+  "diff": {
+   "extras_union": [
+    "dnspython==2.9.2",
+    "email-validator==2.3.0",
+    "pydantic==2.13.4 -> email-validator"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "admin-mcp/windows_x86_64/py3.14": {
+  "diff": {
+   "extras_union": [
+    "dnspython==2.9.2",
+    "email-validator==2.3.0",
+    "pydantic==2.13.4 -> email-validator"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "default/linux_x86_64/py3.12": {
+  "diff": {
+   "extras_union": [
+    "dnspython==2.9.2",
+    "email-validator==2.3.0",
+    "pydantic==2.13.4 -> email-validator"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "default/linux_x86_64/py3.14": {
+  "diff": {
+   "extras_union": [
+    "dnspython==2.9.2",
+    "email-validator==2.3.0",
+    "pydantic==2.13.4 -> email-validator"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "default/osx_aarch64/py3.12": {
+  "diff": {
+   "extras_union": [
+    "dnspython==2.9.2",
+    "email-validator==2.3.0",
+    "pydantic==2.13.4 -> email-validator"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "default/osx_aarch64/py3.14": {
+  "diff": {
+   "extras_union": [
+    "dnspython==2.9.2",
+    "email-validator==2.3.0",
+    "pydantic==2.13.4 -> email-validator"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "default/windows_x86_64/py3.12": {
+  "diff": {
+   "extras_union": [
+    "dnspython==2.9.2",
+    "email-validator==2.3.0",
+    "pydantic==2.13.4 -> email-validator"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "default/windows_x86_64/py3.14": {
+  "diff": {
+   "extras_union": [
+    "dnspython==2.9.2",
+    "email-validator==2.3.0",
+    "pydantic==2.13.4 -> email-validator"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "proxy/linux_x86_64/py3.12": {
+  "diff": {
+   "extras_union": [
+    "googleapis-common-protos==1.75.0 -> grpcio"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "proxy/linux_x86_64/py3.14": {
+  "diff": {
+   "extras_union": [
+    "googleapis-common-protos==1.75.0 -> grpcio"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "proxy/osx_aarch64/py3.12": {
+  "diff": {
+   "extra": [
+    "greenlet==3.5.0"
+   ],
+   "extra_edges": [
+    "sqlalchemy==2.0.49 -> greenlet"
+   ],
+   "extras_union": [
+    "googleapis-common-protos==1.75.0 -> grpcio"
+   ]
+  },
+  "status": "diff"
+ },
+ "proxy/osx_aarch64/py3.14": {
+  "diff": {
+   "extra": [
+    "greenlet==3.5.0"
+   ],
+   "extra_edges": [
+    "sqlalchemy==2.0.49 -> greenlet"
+   ],
+   "extras_union": [
+    "googleapis-common-protos==1.75.0 -> grpcio"
+   ]
+  },
+  "status": "diff"
+ },
+ "proxy/windows_x86_64/py3.12": {
+  "diff": {
+   "extras_union": [
+    "googleapis-common-protos==1.75.0 -> grpcio"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "proxy/windows_x86_64/py3.14": {
+  "diff": {
+   "extras_union": [
+    "googleapis-common-protos==1.75.0 -> grpcio"
+   ]
+  },
+  "status": "extras-union"
+ },
+ "workspace-all-extras-dev/linux_x86_64/py3.14": {
+  "diff": {},
+  "status": "pass"
+ },
+ "workspace-all-extras-dev/osx_aarch64/py3.14": {
+  "diff": {
+   "extra": [
+    "greenlet==3.5.0"
+   ],
+   "extra_edges": [
+    "sqlalchemy==2.0.49 -> greenlet"
+   ]
+  },
+  "status": "diff"
+ },
+ "workspace-all-extras-dev/windows_x86_64/py3.14": {
+  "diff": {},
+  "status": "pass"
+ }
+}
