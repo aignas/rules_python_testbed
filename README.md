@@ -140,7 +140,7 @@ also for the lock files with `conflicts`.
 | Issue | Classification | Fix |
 |---|---|---|
 | [#1](https://github.com/aignas/rules_python_testbed/issues/1) uv `conflicts`: the hub fails with "attempting to override an existing repo" | known gap | - |
-| [#2](https://github.com/aignas/rules_python_testbed/issues/2) every distribution gets all of the extras recorded in the lock file | known gap, reworked in bazel-contrib/rules_python#4626 to #4631 | - |
+| [#2](https://github.com/aignas/rules_python_testbed/issues/2) every distribution gets all of the extras recorded in the lock file | known gap; not changed by the extras rework in bazel-contrib/rules_python#4626 to #4631 as of `66d459a1` | - |
 | [#3](https://github.com/aignas/rules_python_testbed/issues/3) a direct URL sdist fails the module extension | rules_python bug | [aignas/rules_python#56](https://github.com/aignas/rules_python/pull/56) |
 | [#4](https://github.com/aignas/rules_python_testbed/issues/4) `platform_machine == 'AMD64'` is false on Windows | rules_python bug | [aignas/rules_python#57](https://github.com/aignas/rules_python/pull/57) |
 | [#5](https://github.com/aignas/rules_python_testbed/issues/5) `platform_machine == 'aarch64'` is true on macOS arm64 | differs from uv by design | - |
