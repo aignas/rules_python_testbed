@@ -36,6 +36,27 @@ Requires `git`, `python3` with the `packaging` module, `uv` and `bazel` or
 # Test a local rules_python checkout or worktree without editing MODULE.bazel.
 ./run_all.sh --rules-python ../rules_python
 
+# Test bazel-contrib/rules_python at a ref: main, release (the pinned
+# release), latest-release, a branch, a tag or a commit.
+./run_all.sh --base main litellm
+
+# Cherry-pick the pull requests of fixes.json on top of the base (main by
+# default), see "rules_python fixes" below.
+./run_all.sh --fix 4636 litellm
+./run_all.sh --fix 4636 --fix 4637 --ci litellm pydantic-ai crewAI
+./run_all.sh --all-fixes
+
+# Any other pull request, also one of a fork.
+./run_all.sh --fix 4700 --fix 'aignas/rules_python#61' warp
+
+# Only one scenario (also if it is left to CI), platform or Python version.
+./run_all.sh --fix 4637 --scenario workspace-all-extras-dev \
+    --platform windows_x86_64 pydantic-ai
+
+# Check that the pull requests of fixes.json change the results as declared.
+./verify_fixes.sh
+./verify_fixes.sh --fix 4637 --harness pydantic-ai
+
 # Do not reuse the analysis results of an earlier run.
 ./run_all.sh --nocache airflow
 
@@ -104,11 +125,14 @@ that they do not hide the other differences.
 | `manifest.json` | the upstream repositories, the pinned commits and the scenarios |
 | `setup.sh` | fetches the checkouts and overlays the harness files |
 | `run_all.sh` | runs the parity check |
+| `fixes.json` | the rules_python pull requests for the findings and the results that they change |
+| `verify_fixes.sh` | checks that the pull requests change the results as declared |
 | `harnesses/<name>/` | the files copied into a checkout: `MODULE.bazel`, `BUILD.bazel`, ... |
 | `common/` | the files copied into `_parity/` of every checkout |
 | `tools/` | the implementation of the scripts |
 | `baselines/` | the recorded results, compared in CI with `tools/report.py --check` |
-| `checkouts/`, `results/` | gitignored |
+| `baselines/fixes/<id>/` | the recorded results with a pull request of `fixes.json` applied |
+| `checkouts/`, `results/`, `.rules_python/` | gitignored |
 
 ## Catalog
 
@@ -121,7 +145,7 @@ platform × Python version results, as run in CI with `--ci`.
 | Harness | Upstream and commit | `uv.lock` | Py | Features exercised | Baseline (`2.5.2` and `main`) |
 |---|---|---|---|---|---|
 | [`airflow`](harnesses/airflow/) | [apache/airflow](https://github.com/apache/airflow) @ `bf472627` | 3.3 MB, 1009 packages, 143 members, 18 forked packages | 3.12, 3.14 | giant workspace, one `extra` conflict in a provider, a direct URL wheel | **analysis failure** 30/30: `conflicts` ([#1](https://github.com/aignas/rules_python_testbed/issues/1)) |
-| [`litellm`](harnesses/litellm/) | [BerriAI/litellm](https://github.com/BerriAI/litellm) @ `f77bd937` | 2.3 MB, 479 packages, 4 members, 22 forked packages | 3.12, 3.14 | workspace, 15 extras, 7 groups, a direct URL sdist, a cycle through the root project | **analysis failure** 21/21: direct URL sdist ([#3](https://github.com/aignas/rules_python_testbed/issues/3)); with the fix: extras union |
+| [`litellm`](harnesses/litellm/) | [BerriAI/litellm](https://github.com/BerriAI/litellm) @ `f77bd937` | 2.3 MB, 479 packages, 4 members, 22 forked packages | 3.12, 3.14 | workspace, 15 extras, 7 groups, a direct URL sdist, a cycle through the root project | **analysis failure** 21/21: direct URL sdist ([#3](https://github.com/aignas/rules_python_testbed/issues/3)); with [the fix](#rules_python-fixes): extras union |
 | [`pydantic-ai`](harnesses/pydantic-ai/) | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) @ `682bb8e3` | 1.9 MB, 455 packages, 9 members, 8 forked packages | 3.12, 3.14 | workspace, 31 extras, a git source, packages forked by Python version | 5 pass, 6 extras union ([#2](https://github.com/aignas/rules_python_testbed/issues/2)), **1 diff** on Windows ([#4](https://github.com/aignas/rules_python_testbed/issues/4)) |
 | [`crewAI`](harnesses/crewAI/) | [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) @ `77237aec` | 1.9 MB, 531 packages, 6 members, 21 forked packages | 3.12, 3.13 | workspace without a root project, platform marker heavy | 12 extras union, **3 diff**: Windows ([#4](https://github.com/aignas/rules_python_testbed/issues/4)) and macOS ([#5](https://github.com/aignas/rules_python_testbed/issues/5)) |
 | [`lerobot`](harnesses/lerobot/) | [huggingface/lerobot](https://github.com/huggingface/lerobot) @ `712d75a8` | 1.3 MB, 342 packages | 3.12, 3.13 | 87 extras, torch, a custom index | 5 pass (`default`, also with torch on Linux), **analysis failure** 4: the `labmaze` sdist is built with `pip` on the host and needs Bazel and a C++ compiler (environment, not a parity diff) |
@@ -137,15 +161,100 @@ also for the lock files with `conflicts`.
 
 ## Findings
 
-| Issue | Classification | Fix |
+The pull requests are in [rules_python fixes](#rules_python-fixes).
+
+| Issue | Classification | Pull requests |
 |---|---|---|
-| [#1](https://github.com/aignas/rules_python_testbed/issues/1) uv `conflicts`: the hub fails with "attempting to override an existing repo" | known gap | - |
-| [#2](https://github.com/aignas/rules_python_testbed/issues/2) every distribution gets all of the extras recorded in the lock file | known gap; not changed by the extras rework in bazel-contrib/rules_python#4626 to #4631 as of `66d459a1` | - |
-| [#3](https://github.com/aignas/rules_python_testbed/issues/3) a direct URL sdist fails the module extension | rules_python bug | [aignas/rules_python#56](https://github.com/aignas/rules_python/pull/56) |
-| [#4](https://github.com/aignas/rules_python_testbed/issues/4) `platform_machine == 'AMD64'` is false on Windows | rules_python bug | [aignas/rules_python#57](https://github.com/aignas/rules_python/pull/57) |
-| [#5](https://github.com/aignas/rules_python_testbed/issues/5) `platform_machine == 'aarch64'` is true on macOS arm64 | differs from uv by design | - |
+| [#1](https://github.com/aignas/rules_python_testbed/issues/1) uv `conflicts`: the hub fails with "attempting to override an existing repo" | known gap | nothing implements it yet; related: [aignas/rules_python#61](https://github.com/aignas/rules_python/pull/61), only a clearer error |
+| [#2](https://github.com/aignas/rules_python_testbed/issues/2) every distribution gets all of the extras recorded in the lock file | known gap | nothing fixes it yet; partial: the extras rework [bazel-contrib/rules_python#4626](https://github.com/bazel-contrib/rules_python/pull/4626) to [#4631](https://github.com/bazel-contrib/rules_python/pull/4631), which does not change the union |
+| [#3](https://github.com/aignas/rules_python_testbed/issues/3) a direct URL sdist fails the module extension | rules_python bug | fix: [bazel-contrib/rules_python#4636](https://github.com/bazel-contrib/rules_python/pull/4636) |
+| [#4](https://github.com/aignas/rules_python_testbed/issues/4) `platform_machine == 'AMD64'` is false on Windows | rules_python bug | fix: [bazel-contrib/rules_python#4637](https://github.com/bazel-contrib/rules_python/pull/4637) |
+| [#5](https://github.com/aignas/rules_python_testbed/issues/5) `platform_machine == 'aarch64'` is true on macOS arm64 | rules_python bug: the `platform_machine` aliases were by design, but differ from uv | fix: [bazel-contrib/rules_python#4637](https://github.com/bazel-contrib/rules_python/pull/4637) |
+
+## rules_python fixes
+
+The pull requests for the findings are in [`fixes.json`](fixes.json), which
+the table is generated from (`python3 tools/fixes.py readme --write`). The
+kind is `fix` for a pull request that fixes the issue, `partial` for a part of
+the work that does not change the result yet and `related` for one that does
+not fix it.
+
+Two of the issues have no fix:
+
+- uv `conflicts`
+  ([#1](https://github.com/aignas/rules_python_testbed/issues/1)): no pull
+  request implements them. The `related` one only explains the error.
+- The extras union
+  ([#2](https://github.com/aignas/rules_python_testbed/issues/2)): no pull
+  request fixes it. The `partial` stack adds the targets per extra, and the
+  hub still depends on all of them.
+
+<!-- fixes:begin (generated by tools/fixes.py, do not edit) -->
+| Pull request | Kind | What it does | Issue | Results, before → after | Status | Verify |
+|---|---|---|---|---|---|---|
+| [bazel-contrib/rules_python#4636](https://github.com/bazel-contrib/rules_python/pull/4636) | fix | fix(pypi): support uv.lock sdists with a direct URL source: the module extension no longer fails on a `uv.lock` package with a direct URL sdist, and the sdist is built from the URL | [#3](https://github.com/aignas/rules_python_testbed/issues/3) | `litellm` every scenario: analysis-failure → **extras-union** | open | `./verify_fixes.sh --fix 4636` |
+| [bazel-contrib/rules_python#4637](https://github.com/bazel-contrib/rules_python/pull/4637) | fix | fix(pypi): use the platform_machine values of each OS in the markers: `platform_machine` is what CPython reports for the OS and CPU (`AMD64` on Windows, `arm64` on macOS) instead of the Bazel CPU name with aliases | [#4](https://github.com/aignas/rules_python_testbed/issues/4), [#5](https://github.com/aignas/rules_python_testbed/issues/5) | `pydantic-ai` `workspace-all-extras-dev` on `windows_x86_64`: diff → **pass**<br>`crewAI` `crewai-all-extras` on `osx_aarch64`: diff → **extras-union**<br>`crewAI` `tools-all-extras` on `osx_aarch64`: diff → **extras-union**<br>`crewAI` `tools-all-extras` on `windows_x86_64`: diff → **extras-union** | open (draft) | `./verify_fixes.sh --fix 4637` |
+| [bazel-contrib/rules_python#4631](https://github.com/bazel-contrib/rules_python/pull/4631), the top of the stack [#4626](https://github.com/bazel-contrib/rules_python/pull/4626), [#4627](https://github.com/bazel-contrib/rules_python/pull/4627), [#4628](https://github.com/bazel-contrib/rules_python/pull/4628), [#4629](https://github.com/bazel-contrib/rules_python/pull/4629), [#4630](https://github.com/bazel-contrib/rules_python/pull/4630) | partial | feat(pypi): accept an extra in the requirement macro: the top of the stack that adds a target per extra; the hub targets still depend on every extra recorded in the lock file, so the extras union is not fixed: `pydantic-ai` `default` was measured at 114 distributions where uv installs 91 | [#2](https://github.com/aignas/rules_python_testbed/issues/2) | `pydantic-ai` `default`: unchanged | open (draft) | `./verify_fixes.sh --fix 4631` |
+| [aignas/rules_python#61](https://github.com/aignas/rules_python/pull/61) | related | fix(pypi): explain the conflicting lock entries of a package: only a clearer error message for a `uv.lock` with `conflicts`; nothing implements the support for them yet, so the result stays an analysis failure | [#1](https://github.com/aignas/rules_python_testbed/issues/1) | `warp` every scenario: unchanged | open (draft) | `./verify_fixes.sh --fix fork-61` |
+<!-- fixes:end -->
+
+To see the results with a pull request applied, and to check that they are
+the declared ones:
+
+```shell
+# The results with the pull requests on top of bazel-contrib/rules_python main.
+./run_all.sh --fix 4637 --ci pydantic-ai crewAI
+
+# Run the declared scenarios with and without each of them and compare.
+./verify_fixes.sh --fix 4636 --fix 4637
+```
+
+`--fix` takes an id of `fixes.json`, the number of any other
+bazel-contrib/rules_python pull request, or `<owner>/<repo>#<number>` for a
+pull request of a fork. `--all-fixes` is all of the entries of the kind `fix`.
+`--base` is what they are applied to: `main` by default, `release` for the
+pinned release, `latest-release`, or a branch, a tag or a commit.
+
+[`tools/rules_python_checkout.py`](tools/rules_python_checkout.py) prepares
+the gitignored `.rules_python/src` and `run_all.sh` passes it to
+`--rules-python`. The `refs/pull/<number>/head` of the repository of the pull
+request is fetched when the command is run, so the latest push is tested. It
+is applied as one three-way merge onto the base, with the merge base of the
+head and the upstream `main` as the common ancestor: the net change of the
+pull request is cherry-picked as a single commit.
+
+- This works for a pull request that has merge commits, which a cherry-pick
+  of each commit does not.
+- It does not bring in the rest of `main` when the base is a release, which
+  `git merge` would. The fixes may still need a newer base: today none of them
+  applies to `2.5.2`.
+- A stacked pull request has everything below it in its head, so applying the
+  top applies the whole stack. `fork-61` is in a stack of the fork and comes
+  with the pull requests below it.
+- A conflict stops the run with the name of the pull request and the files. A
+  pull request that is already in the base is skipped.
+
+`./verify_fixes.sh` runs the scenarios that an entry declares twice, with and
+without the pull request:
+
+- A declared result must change from the `before` status to the `after` one.
+- A result declared as unchanged, which is all that `partial` and `related`
+  may declare, must not get worse.
+- The other results of those scenarios must keep their status and must not be
+  worse than in `baselines/<harness>/`.
+- A result recorded in `baselines/fixes/<id>/<harness>.json` must be the same
+  in every detail. `--update` records the results.
+
+CI does this for every entry in the
+[`fixes` workflow](.github/workflows/fixes.yml), which can also be started by
+hand with the number of any pull request. When a pull request merges, set its
+`status` (`python3 tools/fixes.py status --update` reads it from GitHub),
+record the `main` baseline again and close the issue.
 
 ## Coverage gaps
+
+The features that rules_python lacks compared with `rules_pycross` are tracked
+in [aignas/rules_python#73](https://github.com/aignas/rules_python/issues/73).
 
 | Gap | What is missing |
 |---|---|
