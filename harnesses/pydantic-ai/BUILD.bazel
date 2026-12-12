@@ -1,0 +1,21 @@
+load("@rules_python//python:py_test.bzl", "py_test")
+
+exports_files(["uv.lock"])
+
+# A few distributions from the lock file, installed and imported on the host.
+py_test(
+    name = "smoke_test",
+    srcs = ["//_parity:smoke_test.py"],
+    args = [
+        "pydantic==2.14.3",
+        "pydantic-core==2.50.4",
+        "httpx==0.28.1",
+        "pydantic",
+        "httpx",
+    ],
+    main = "//_parity:smoke_test.py",
+    deps = [
+        "@pypi//pydantic",
+        "@pypi//httpx",
+    ],
+)

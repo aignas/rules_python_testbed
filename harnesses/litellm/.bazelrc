@@ -1,0 +1,7 @@
+common --enable_bzlmod
+# The harness is run with several rules_python versions.
+common --lockfile_mode=off
+common --experimental_repository_downloader_retries=5
+common --http_timeout_scaling=3
+# The parity check only needs the analysis phase, keep the machine usable.
+build --jobs=4

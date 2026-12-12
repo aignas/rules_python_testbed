@@ -1,0 +1,37 @@
+module(name = "testbed_airflow")
+
+bazel_dep(name = "rules_python", version = "2.5.2")
+bazel_dep(name = "platforms", version = "1.0.0")
+
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.toolchain(
+    is_default = True,
+    python_version = "3.14",
+)
+python.toolchain(python_version = "3.12")
+
+pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+
+# One hub with the lock file of the upstream project for every Python version
+# of the scenarios in manifest.json.
+[
+    pip.parse(
+        hub_name = "pypi",
+        python_version = python_version,
+        # The default is the host platform only. These are the platforms of
+        # `_parity/BUILD.bazel`.
+        target_platforms = [
+            "linux_aarch64",
+            "linux_x86_64",
+            "osx_aarch64",
+            "windows_x86_64",
+        ],
+        uv_lock = "//:uv.lock",
+    )
+    for python_version in [
+        "3.12",
+        "3.14",
+    ]
+]
+
+use_repo(pip, "pypi")

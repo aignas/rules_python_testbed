@@ -1,0 +1,22 @@
+load("@rules_python//python:py_test.bzl", "py_test")
+
+exports_files(["uv.lock"])
+
+# A few distributions from the lock file, installed and imported on the host.
+py_test(
+    name = "smoke_test",
+    srcs = ["//_parity:smoke_test.py"],
+    args = [
+        "openai==2.33.0",
+        "tiktoken==0.14.0",
+        "httpx==0.28.1",
+        "openai",
+        "tiktoken",
+    ],
+    main = "//_parity:smoke_test.py",
+    deps = [
+        "@pypi//openai",
+        "@pypi//tiktoken",
+        "@pypi//httpx",
+    ],
+)
