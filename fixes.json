@@ -40,6 +40,9 @@
           "from": "analysis-failure",
           "to": "extras-union"
         }
+      ],
+      "upstream_issues": [
+        "bazel-contrib/rules_python#4650"
       ]
     },
     {
@@ -84,6 +87,10 @@
           "from": "diff",
           "to": "extras-union"
         }
+      ],
+      "upstream_issues": [
+        "bazel-contrib/rules_python#4651",
+        "bazel-contrib/rules_python#4652"
       ]
     },
     {

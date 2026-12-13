@@ -174,6 +174,12 @@ def readme_table(data):
         issues = ", ".join(
             f"[#{n}](https://github.com/{TESTBED}/issues/{n})" for n in fix["issues"]
         )
+        upstream = ", ".join(
+            f"[{ref}](https://github.com/{ref.replace('#', '/issues/')})"
+            for ref in fix.get("upstream_issues", [])
+        )
+        if upstream:
+            issues = f"{issues} (upstream {upstream})" if issues else upstream
         lines.append(
             "| {} | {} | {}: {} | {} | {} | {} | `./verify_fixes.sh --fix {}` |".format(
                 _pr_cell(fix),
