@@ -101,6 +101,13 @@ distribution, for `--platforms` and the `python_version` flag of the
 environment. Only the analysis phase is needed: Bazel downloads the wheels to
 read their `METADATA`, but nothing is built, installed or imported.
 
+The extras and the groups of a scenario that are items of the `conflicts` of
+the lock file are selected with the `_variants` flag of the hub, e.g.
+`--@pypi//_variants=group_django-polymorphic_dj52`, the flag of `rules_pycross`
+and of rules_python with
+[aignas/rules_python#96](https://github.com/aignas/rules_python/pull/96). A
+rules_python without the flag fails those scenarios.
+
 The differences are reported per scenario and environment:
 
 | Kind | Meaning |
@@ -165,7 +172,7 @@ The pull requests are in [rules_python fixes](#rules_python-fixes).
 
 | Issue | Classification | Pull requests |
 |---|---|---|
-| [#1](https://github.com/aignas/rules_python_testbed/issues/1) uv `conflicts`: the hub fails with "attempting to override an existing repo" | known gap | nothing implements it yet; related: [aignas/rules_python#61](https://github.com/aignas/rules_python/pull/61), only a clearer error |
+| [#1](https://github.com/aignas/rules_python_testbed/issues/1) uv `conflicts`: the hub fails with "attempting to override an existing repo" | known gap | fix in progress: the fork drafts [aignas/rules_python#95](https://github.com/aignas/rules_python/pull/95) (default items) and [aignas/rules_python#96](https://github.com/aignas/rules_python/pull/96) (`_variants` flags); related: [aignas/rules_python#61](https://github.com/aignas/rules_python/pull/61), only a clearer error |
 | [#2](https://github.com/aignas/rules_python_testbed/issues/2) every distribution gets all of the extras recorded in the lock file | known gap | nothing fixes it yet; partial: the extras rework [bazel-contrib/rules_python#4626](https://github.com/bazel-contrib/rules_python/pull/4626) to [#4631](https://github.com/bazel-contrib/rules_python/pull/4631), which does not change the union |
 | [#3](https://github.com/aignas/rules_python_testbed/issues/3) a direct URL sdist fails the module extension | rules_python bug | fix: [bazel-contrib/rules_python#4636](https://github.com/bazel-contrib/rules_python/pull/4636) |
 | [#4](https://github.com/aignas/rules_python_testbed/issues/4) `platform_machine == 'AMD64'` is false on Windows | rules_python bug | fix: [bazel-contrib/rules_python#4637](https://github.com/bazel-contrib/rules_python/pull/4637) |
@@ -179,11 +186,8 @@ kind is `fix` for a pull request that fixes the issue, `partial` for a part of
 the work that does not change the result yet and `related` for one that does
 not fix it.
 
-Two of the issues have no fix:
+One of the issues has no fix:
 
-- uv `conflicts`
-  ([#1](https://github.com/aignas/rules_python_testbed/issues/1)): no pull
-  request implements them. The `related` one only explains the error.
 - The extras union
   ([#2](https://github.com/aignas/rules_python_testbed/issues/2)): no pull
   request fixes it. The `partial` stack adds the targets per extra, and the
@@ -197,6 +201,7 @@ Two of the issues have no fix:
 | [bazel-contrib/rules_python#4631](https://github.com/bazel-contrib/rules_python/pull/4631), the top of the stack [#4626](https://github.com/bazel-contrib/rules_python/pull/4626), [#4627](https://github.com/bazel-contrib/rules_python/pull/4627), [#4628](https://github.com/bazel-contrib/rules_python/pull/4628), [#4629](https://github.com/bazel-contrib/rules_python/pull/4629), [#4630](https://github.com/bazel-contrib/rules_python/pull/4630) | partial | feat(pypi): accept an extra in the requirement macro: the top of the stack that adds a target per extra; the hub targets still depend on every extra recorded in the lock file, so the extras union is not fixed: `pydantic-ai` `default` was measured at 114 distributions where uv installs 91 | [#2](https://github.com/aignas/rules_python_testbed/issues/2) | `pydantic-ai` `default`: unchanged | open (draft) | `./verify_fixes.sh --fix 4631` |
 | [aignas/rules_python#61](https://github.com/aignas/rules_python/pull/61) | related | fix(pypi): explain the conflicting lock entries of a package: only a clearer error message for a `uv.lock` with `conflicts`; nothing implements the support for them yet, so the result stays an analysis failure | [#1](https://github.com/aignas/rules_python_testbed/issues/1) | `warp` every scenario: unchanged | open (draft) | `./verify_fixes.sh --fix fork-61` |
 | [aignas/rules_python#95](https://github.com/aignas/rules_python/pull/95) | fix | feat(pypi): support uv conflicts in uv.lock files: a `uv.lock` with `conflicts` loads and resolves like `uv sync` without `--extra`/`--group`: the default items only; the scenarios that enable a conflict item still differ until the `_variants` flags of the follow-up select them | [#1](https://github.com/aignas/rules_python_testbed/issues/1) | `warp` `default`: analysis-failure → **pass**<br>`warp` `examples-dev`: analysis-failure → **pass**<br>`docling-serve` `default`: analysis-failure → **pass**<br>`django-polymorphic` `default`: analysis-failure → **pass**<br>`datamodel-code-generator` `default`: analysis-failure → **pass**<br>`airflow` `default`: analysis-failure → **extras-union**<br>`posthog` `default`: unchanged | open (draft) | `./verify_fixes.sh --fix fork-95` |
+| [aignas/rules_python#96](https://github.com/aignas/rules_python/pull/96) | fix | feat(pypi): select uv conflict variants with the rules_pycross flags: the `_variants` flags of the hub select the `conflicts` items like in `rules_pycross`; the harness passes `--@pypi//_variants=<items>` for the extras and groups of a scenario that are conflict items, which then match uv; on top of fork-95 | [#1](https://github.com/aignas/rules_python_testbed/issues/1) | `django-polymorphic` `dj52-psycopg3-test`: analysis-failure → **pass**<br>`django-polymorphic` `dj61-psycopg2-mysqlclient2x` on `windows_x86_64`: analysis-failure → **pass**<br>`django-polymorphic` `dev` on `windows_x86_64`: analysis-failure → **pass**<br>`warp` `torch-cu13-tests`: analysis-failure → **pass**<br>`warp` `torch-cu12`: analysis-failure → **diff**<br>`datamodel-code-generator` `black22-isort6`: analysis-failure → **extras-union**<br>`datamodel-code-generator` `blacklatest-isort7`: analysis-failure → **extras-union**<br>`datamodel-code-generator` `dev`: analysis-failure → **pass**<br>`docling-serve` `group-pypi-all-extras`: analysis-failure → **pass**<br>`docling-serve` `group-cpu` on `osx_aarch64`: analysis-failure → **pass**<br>`docling-serve` `group-cpu` on `linux_x86_64`: analysis-failure → **extras-union** | open (draft) | `./verify_fixes.sh --fix fork-96` |
 <!-- fixes:end -->
 
 To see the results with a pull request applied, and to check that they are
@@ -259,7 +264,7 @@ in [aignas/rules_python#73](https://github.com/aignas/rules_python/issues/73).
 
 | Gap | What is missing |
 |---|---|
-| uv `conflicts` | 6 of the 10 lock files cannot be analyzed at all ([#1](https://github.com/aignas/rules_python_testbed/issues/1)), so nothing else in them is compared: git sources and the dependency cycle in `posthog`, the custom indexes in `docling-serve` and `warp` |
+| uv `conflicts` | 6 of the 10 lock files cannot be analyzed with a released rules_python ([#1](https://github.com/aignas/rules_python_testbed/issues/1)); with the fork drafts `fork-95` and `fork-96` they load and the conflict scenarios are compared |
 | `poetry.lock`, `pdm.lock` | not read by rules_python; they would have to be exported to `requirements.txt` first, which is a different code path |
 | `pylock.toml` (PEP 751) | not supported by rules_python yet (bazel-contrib/rules_python#2787) |
 | `requirements.txt` | the `requirements_lock` and `requirements_by_platform` code paths, e.g. with `uv export` or `uv pip compile --universal` of the same projects |

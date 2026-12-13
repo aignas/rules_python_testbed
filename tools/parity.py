@@ -27,6 +27,8 @@ import argparse
 import pathlib
 import sys
 
+from packaging.utils import canonicalize_name
+
 import bazel_side
 import envs
 import manifest as manifest_lib
@@ -112,6 +114,31 @@ def _status(diff):
     return "pass"
 
 
+def _variants(lock, selection):
+    """The `_variants` flag value of the hub for the `conflicts` items.
+
+    rules_python and rules_pycross name the items `extra_<project>_<extra>`,
+    `group_<project>_<group>` and `package_<project>`.
+
+    Returns:
+        the comma separated flag names, empty if no item is enabled.
+    """
+    declared = set()
+    for conflict_set in lock.conflicts:
+        for item in conflict_set:
+            pkg = canonicalize_name(item["package"])
+            if "extra" in item:
+                declared.add(f"extra-{len(pkg)}-{pkg}-{canonicalize_name(item['extra'])}")
+            elif "group" in item:
+                declared.add(f"group-{len(pkg)}-{pkg}-{canonicalize_name(item['group'])}")
+    names = []
+    for token in sorted(lock.conflict_items(selection) & declared):
+        kind, length, rest = token.split("-", 2)
+        pkg, name = rest[: int(length)], rest[int(length) + 1 :]
+        names.append(f"{kind}_{pkg}_{name}")
+    return ",".join(names)
+
+
 def run(repo, bazel_flags, include_ci_only=False, bazel=True, only=None):
     """Runs all of the scenarios of a harness.
 
@@ -177,6 +204,8 @@ def run(repo, bazel_flags, include_ci_only=False, bazel=True, only=None):
                 "graph": graph,
                 "union": union,
                 "roots": graph.roots(),
+                # The conflict items are selected with the flags of the hub.
+                "variants": _variants(lock, selection),
             }
             if graph.dists() != expected:
                 item["harness_error"] = (
@@ -199,20 +228,24 @@ def run(repo, bazel_flags, include_ci_only=False, bazel=True, only=None):
         if "harness_error" in item:
             diff["harness_error"] = item["harness_error"]
         elif bazel:
-            key = (item["platform"], item["python"])
+            key = (item["platform"], item["python"], item["variants"])
             if key not in builds:
                 roots = set()
                 for other in pending:
-                    if (other["platform"], other["python"]) == key:
+                    if (other["platform"], other["python"], other["variants"]) == key:
                         roots |= {_name(r) for r in other["roots"]}
+                flags = list(bazel_flags)
+                if key[2]:
+                    flags.append(f"--@{hub}//_variants={key[2]}")
                 print(
                     f"[{repo['name']}] bazel build: {key[0]} py{key[1]},"
-                    f" {len(roots)} hub targets",
+                    f" {len(roots)} hub targets"
+                    + (f", _variants={key[2]}" if key[2] else ""),
                     file=sys.stderr,
                     flush=True,
                 )
                 builds[key] = bazel_side.build(
-                    checkout, roots, key[0], repo["pythons"][key[1]], bazel_flags
+                    checkout, roots, key[0], repo["pythons"][key[1]], flags
                 )
             build = builds[key]
             actual_edges, failed = build.closure(_name(r) for r in item["roots"])

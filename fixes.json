@@ -189,6 +189,91 @@
           "to": "unchanged"
         }
       ]
+    },
+    {
+      "id": "fork-96",
+      "kind": "fix",
+      "repo": "aignas/rules_python",
+      "pr": 96,
+      "title": "feat(pypi): select uv conflict variants with the rules_pycross flags",
+      "summary": "the `_variants` flags of the hub select the `conflicts` items like in `rules_pycross`; the harness passes `--@pypi//_variants=<items>` for the extras and groups of a scenario that are conflict items, which then match uv; on top of fork-95",
+      "issues": [
+        1
+      ],
+      "status": "draft",
+      "released_in": null,
+      "expect": [
+        {
+          "harness": "django-polymorphic",
+          "scenario": "dj52-psycopg3-test",
+          "from": "analysis-failure",
+          "to": "pass"
+        },
+        {
+          "harness": "django-polymorphic",
+          "scenario": "dj61-psycopg2-mysqlclient2x",
+          "platform": "windows_x86_64",
+          "from": "analysis-failure",
+          "to": "pass"
+        },
+        {
+          "harness": "django-polymorphic",
+          "scenario": "dev",
+          "platform": "windows_x86_64",
+          "from": "analysis-failure",
+          "to": "pass"
+        },
+        {
+          "harness": "warp",
+          "scenario": "torch-cu13-tests",
+          "from": "analysis-failure",
+          "to": "pass"
+        },
+        {
+          "harness": "warp",
+          "scenario": "torch-cu12",
+          "from": "analysis-failure",
+          "to": "diff"
+        },
+        {
+          "harness": "datamodel-code-generator",
+          "scenario": "black22-isort6",
+          "from": "analysis-failure",
+          "to": "extras-union"
+        },
+        {
+          "harness": "datamodel-code-generator",
+          "scenario": "blacklatest-isort7",
+          "from": "analysis-failure",
+          "to": "extras-union"
+        },
+        {
+          "harness": "datamodel-code-generator",
+          "scenario": "dev",
+          "from": "analysis-failure",
+          "to": "pass"
+        },
+        {
+          "harness": "docling-serve",
+          "scenario": "group-pypi-all-extras",
+          "from": "analysis-failure",
+          "to": "pass"
+        },
+        {
+          "harness": "docling-serve",
+          "scenario": "group-cpu",
+          "platform": "osx_aarch64",
+          "from": "analysis-failure",
+          "to": "pass"
+        },
+        {
+          "harness": "docling-serve",
+          "scenario": "group-cpu",
+          "platform": "linux_x86_64",
+          "from": "analysis-failure",
+          "to": "extras-union"
+        }
+      ]
     }
   ]
 }
